@@ -15,7 +15,8 @@ This is a static, mobile-friendly website hosted on GitHub Pages.
 - `guides/calculate-profit-per-order/index.html` — profit-per-order formula and worked example.
 - `guides/marketplace-seller-costs/index.html` — marketplace and operating cost checklist.
 - `guides/seller-profit-tracker/index.html` — seller-record and monthly-review workflow, including Seller Profit Kit overview.
-- `guides/guides.css` — shared styles for guide pages.
+- `guides/guides.css` — shared styles for guide pages and the pricing tool.
+- `tools/selling-price-calculator/index.html` — free calculator for break-even price, target profit and target margin.
 - `sitemap.xml` — canonical pages submitted to search engines.
 - `robots.txt` — allows crawling and points crawlers to the sitemap.
 
@@ -30,7 +31,7 @@ This is a static, mobile-friendly website hosted on GitHub Pages.
 - Google Search Console URL-prefix property has been verified by the site owner.
 - Homepage indexing has been requested. Indexing is not guaranteed and may take time.
 - Sitemap URL: https://marginmosaic-store.github.io/marginmosaic-website/sitemap.xml
-- When adding or removing public pages, update `sitemap.xml` with their canonical absolute URLs.
+- When adding or removing public pages, update `sitemap.xml` with their canonical absolute URLs. The separate `sitemap.txt` also lists all URLs in plain-text format.
 - Keep internal links between the homepage, guide hub and related guides.
 
 ## Content and accuracy notes

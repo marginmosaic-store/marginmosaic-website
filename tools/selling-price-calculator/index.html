@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQ2T58XK35"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SQ2T58XK35');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Free product pricing calculator for online sellers. Estimate your break-even selling price, price for a target profit and price for a target profit margin using your own costs and fee assumptions.">
+  <link rel="canonical" href="https://marginmosaic-store.github.io/marginmosaic-website/tools/selling-price-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Product Pricing Calculator for Online Sellers | MARGINMOSAIC">
+  <meta property="og:description" content="Estimate break-even price, target-profit price and target-margin price with your own costs.">
+  <meta property="og:url" content="https://marginmosaic-store.github.io/marginmosaic-website/tools/selling-price-calculator/">
+  <title>Free Product Pricing Calculator for Online Sellers | MARGINMOSAIC</title>
+  <link rel="stylesheet" href="../../guides/guides.css">
+  <style>
+    .tool-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;margin:22px 0}
+    .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .tool-field label{display:block;font-size:12px;font-weight:800;color:#52647a;margin-bottom:6px}
+    .tool-field input{width:100%;padding:12px 13px;border:1px solid #dce4ee;border-radius:10px;background:#fbfcfe;color:var(--ink);font:inherit;outline:none}
+    .tool-field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3678d81a}
+    .tool-results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+    .tool-result{background:var(--navy);color:#fff;padding:18px;border-radius:14px;min-width:0}
+    .tool-result small{display:block;color:#c5d5e8;font-size:11px;line-height:1.4;min-height:32px}
+    .tool-result strong{display:block;font-size:clamp(20px,3vw,28px);letter-spacing:-.04em;margin:8px 0}
+    .tool-result span{display:block;color:#d9e5f2;font-size:10px}
+    .tool-sub{font-size:11px;color:#7b899a;margin-top:10px}
+    .tool-error{display:none;margin-top:12px;padding:12px 14px;background:#fff1ef;border:1px solid #f1cbc5;color:#8d3023;border-radius:10px;font-size:13px}
+    .tool-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+    .tool-actions button{cursor:pointer;border:0}
+    .mini-table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+    .mini-table td,.mini-table th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+    .mini-table th{color:var(--navy);background:#f4f7fb}
+    @media(max-width:760px){.tool-results{grid-template-columns:1fr}.tool-result small{min-height:0}.tool-panel{padding:18px}}
+    @media(max-width:520px){.tool-grid{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Free Product Pricing Calculator for Online Sellers",
+    "description":"Estimate break-even selling price, target profit price and target margin price using your own seller costs.",
+    "url":"https://marginmosaic-store.github.io/marginmosaic-website/tools/selling-price-calculator/",
+    "isPartOf":{"@type":"WebSite","name":"MARGINMOSAIC","url":"https://marginmosaic-store.github.io/marginmosaic-website/"}
+  }
+  </script>
+</head>
+<body>
+  <div class="top">Free seller tools from MARGINMOSAIC · No login required</div>
+  <header class="wrap nav">
+    <a class="brand" href="https://marginmosaic-store.github.io/marginmosaic-website/"><span class="mark">M</span><span>MARGINMOSAIC</span></a>
+    <nav class="navlinks">
+      <a href="https://marginmosaic-store.github.io/marginmosaic-website/#tools">Profit calculator</a>
+      <a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/">Seller guides</a>
+    </nav>
+    <a class="navbtn" href="https://kreato.co.in/marginmosaic" target="_blank" rel="noopener">Visit store ↗</a>
+  </header>
+  <main class="wrap" id="top">
+    <p class="crumb"><a href="https://marginmosaic-store.github.io/marginmosaic-website/">Home</a> / Free seller tools / Product pricing calculator</p>
+    <section class="hero">
+      <span class="eyebrow">Free tool · No login</span>
+      <h1>Free Product Pricing Calculator for Online Sellers</h1>
+      <p class="intro">Work backwards from your real costs to estimate a break-even selling price, a price for a chosen profit per order, or a price for a target profit margin.</p>
+      <p class="meta">Use your own supplier, shipping and marketplace fee figures. Last reviewed: December 15, 2026.</p>
+    </section>
+
+    <section class="tool-panel" aria-labelledby="tool-heading">
+      <span class="eyebrow">Calculate your selling price</span>
+      <h2 id="tool-heading" style="font-size:25px;line-height:1.25;color:var(--navy);margin:8px 0">Enter costs for one order</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:0">The calculator assumes the marketplace percentage fee is charged on the selling price. Enter fixed or additional deductions in “Other costs”.</p>
+      <div class="tool-grid">
+        <div class="tool-field"><label for="productCost">Product / supplier cost (₹)</label><input id="productCost" type="number" min="0" step="0.01" value="250"></div>
+        <div class="tool-field"><label for="shippingCost">Shipping / fulfilment cost (₹)</label><input id="shippingCost" type="number" min="0" step="0.01" value="60"></div>
+        <div class="tool-field"><label for="packagingCost">Packaging cost (₹)</label><input id="packagingCost" type="number" min="0" step="0.01" value="10"></div>
+        <div class="tool-field"><label for="otherCost">Other fixed cost per order (₹)</label><input id="otherCost" type="number" min="0" step="0.01" value="0"></div>
+        <div class="tool-field"><label for="feeRate">Marketplace fee (% of selling price)</label><input id="feeRate" type="number" min="0" max="99.99" step="0.01" value="5"></div>
+        <div class="tool-field"><label for="targetProfit">Desired profit per order (₹)</label><input id="targetProfit" type="number" min="0" step="0.01" value="150"></div>
+        <div class="tool-field"><label for="targetMargin">Target profit margin (%)</label><input id="targetMargin" type="number" min="0" max="99.99" step="0.01" value="30"></div>
+      </div>
+      <div class="tool-error" id="toolError" role="alert"></div>
+      <div class="tool-results" aria-live="polite">
+        <div class="tool-result"><small>Estimated break-even selling price</small><strong id="breakEven">₹336.84</strong><span id="breakEvenFee">Marketplace fee: ₹16.84</span></div>
+        <div class="tool-result"><small>Price for your target profit</small><strong id="profitPrice">₹494.74</strong><span id="profitPriceFee">Marketplace fee: ₹24.74</span></div>
+        <div class="tool-result"><small>Price for your target margin</small><strong id="marginPrice">₹492.31</strong><span id="marginPriceFee">Marketplace fee: ₹24.62</span></div>
+      </div>
+      <p class="tool-sub" id="costSummary">Fixed costs entered: ₹320.00 · Marketplace fee rate: 5.00%</p>
+      <div class="tool-actions">
+        <button class="btn" type="button" id="resetTool">Reset example values</button>
+        <a class="btn secondary" href="https://marginmosaic-store.github.io/marginmosaic-website/#tools">Open profit-per-order calculator</a>
+      </div>
+      <p class="tool-sub">Planning estimate only. The tool does not automatically calculate taxes, return rates, discounts or costs you have not entered.</p>
+    </section>
+
+    <article class="article">
+      <h2>How the product pricing calculator works</h2>
+      <p>Good pricing starts with a complete cost estimate. Add the costs that apply to one order, then choose whether you want to cover costs only, earn a fixed profit amount, or aim for a percentage margin.</p>
+      <h2>1. Break-even selling price</h2>
+      <p>The break-even price is the estimated selling price at which the entered costs are covered and the amount left before unentered costs is zero.</p>
+      <div class="formula">Break-even price = Fixed costs ÷ (1 − fee rate)<small>The fee rate is entered as a decimal in the calculation. For example, 5% becomes 0.05.</small></div>
+      <h2>2. Price for a target profit per order</h2>
+      <p>Enter the amount you would like to retain after the costs included in the calculator. The result estimates the selling price needed to leave that amount after the percentage fee.</p>
+      <div class="formula">Target-profit price = (Fixed costs + target profit) ÷ (1 − fee rate)</div>
+      <h2>3. Price for a target profit margin</h2>
+      <p>Profit margin is the estimated amount left divided by the selling price. It is different from markup, which compares profit with cost.</p>
+      <div class="formula">Target-margin price = Fixed costs ÷ (1 − fee rate − target margin)</div>
+      <div class="note">If the fee rate plus target margin is 100% or more, the requested margin cannot be reached using this simplified model. Reduce the target, reduce costs or review the fee assumption.</div>
+
+      <h2>Worked example</h2>
+      <p>Suppose one order has the following example costs. These are sample inputs only—not a current fee schedule for any marketplace.</p>
+      <table class="mini-table">
+        <thead><tr><th>Cost or target</th><th>Example value</th></tr></thead>
+        <tbody>
+          <tr><td>Product cost</td><td>₹250</td></tr>
+          <tr><td>Shipping / fulfilment</td><td>₹60</td></tr>
+          <tr><td>Packaging</td><td>₹10</td></tr>
+          <tr><td>Other fixed costs</td><td>₹0</td></tr>
+          <tr><td>Marketplace percentage fee</td><td>5% (illustrative)</td></tr>
+          <tr><td>Desired profit amount</td><td>₹150</td></tr>
+          <tr><td>Target profit margin</td><td>30%</td></tr>
+        </tbody>
+      </table>
+      <p>With ₹320 in fixed costs and an illustrative 5% percentage fee, the estimated break-even price is ₹336.84. To leave ₹150 after the entered costs, the target-profit price is ₹494.74. To aim for a 30% margin under the same assumptions, the estimated price is ₹492.31.</p>
+
+      <h2>What to include in “Other fixed cost”</h2>
+      <ul>
+        <li>Fixed marketplace, closing, collection or payment charges per order.</li>
+        <li>Tax on marketplace services where applicable, using the correct treatment for your situation.</li>
+        <li>Seller-funded discounts, coupon contributions or per-order advertising costs.</li>
+        <li>Expected return, replacement or damage allowance based on your own records.</li>
+      </ul>
+      <h2>Important assumptions and limitations</h2>
+      <ul>
+        <li>The percentage fee is assumed to be calculated on the selling price. Some actual fee structures use a different base or multiple components.</li>
+        <li>Use the current fee schedule and settlement statements from your own seller account. Rates can vary by category, fulfilment method and seller programme.</li>
+        <li>Taxes, input tax credits, discounts, return costs and monthly overheads are not automatically calculated. Enter appropriate per-order amounts where relevant and keep tax treatment consistent.</li>
+        <li>The result is a planning estimate, not final accounting profit, tax advice or a guarantee of what a marketplace will pay out.</li>
+      </ul>
+      <h2>Related seller resources</h2>
+      <p>Learn <a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/calculate-profit-per-order/">how to calculate profit per order</a>, review the <a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/marketplace-seller-costs/">marketplace seller cost checklist</a>, or follow the <a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/seller-profit-tracker/">seller profit tracking workflow</a>.</p>
+      <div class="cta">
+        <h2>Want a more organised seller workflow?</h2>
+        <p>The MARGINMOSAIC Seller Profit Kit helps organise products, sales, returns, inventory, expenses, pricing and monthly performance.</p>
+        <a class="btn" href="https://kreato.co.in/marginmosaic/bacfd1ad-ebcc-4ccd-b0e2-293ca5b546b5" target="_blank" rel="noopener">View Seller Profit Kit ↗</a>
+      </div>
+    </article>
+  </main>
+  <footer class="footer"><div class="wrap row"><div><a class="brand" href="https://marginmosaic-store.github.io/marginmosaic-website/"><span class="mark">M</span><span>MARGINMOSAIC</span></a><small>See the whole picture. Keep the real profit.</small></div><div class="footerlinks"><a href="https://marginmosaic-store.github.io/marginmosaic-website/">Home</a><a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/">Seller guides</a><a href="https://kreato.co.in/marginmosaic" target="_blank" rel="noopener">Store ↗</a></div></div></footer>
+
+  <script>
+    (function(){
+      const fields = ["productCost","shippingCost","packagingCost","otherCost","feeRate","targetProfit","targetMargin"];
+      const defaults = {productCost:250,shippingCost:60,packagingCost:10,otherCost:0,feeRate:5,targetProfit:150,targetMargin:30};
+      const el = {};
+      fields.forEach(function(id){el[id]=document.getElementById(id);});
+      const money = function(n){
+        return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+      };
+      function setError(message){
+        const box=document.getElementById("toolError");
+        box.textContent=message;
+        box.style.display=message?"block":"none";
+      }
+      function update(){
+        const values={};
+        for(const id of fields){
+          const raw=el[id].value.trim();
+          const value=raw===""?0:Number(raw);
+          if(!Number.isFinite(value)||value<0){
+            setError("Please enter zero or a positive number in every field.");
+            return;
+          }
+          values[id]=value;
+        }
+        if(values.feeRate>=100){
+          setError("The marketplace fee rate must be below 100% for a selling price to be calculated.");
+          return;
+        }
+        if(values.targetMargin>=100){
+          setError("The target profit margin must be below 100%.");
+          return;
+        }
+        const fixed=values.productCost+values.shippingCost+values.packagingCost+values.otherCost;
+        const fee=values.feeRate/100;
+        const margin=values.targetMargin/100;
+        const breakDen=1-fee;
+        const targetDen=1-fee-margin;
+        if(breakDen<=0){
+          setError("This fee assumption leaves no amount to cover fixed costs. Check the fee rate.");
+          return;
+        }
+        const breakEven=fixed/breakDen;
+        const profitPrice=(fixed+values.targetProfit)/breakDen;
+        const marginPrice=targetDen>0?fixed/targetDen:null;
+        setError("");
+        document.getElementById("breakEven").textContent=money(breakEven);
+        document.getElementById("breakEvenFee").textContent="Marketplace fee: "+money(breakEven*fee);
+        document.getElementById("profitPrice").textContent=money(profitPrice);
+        document.getElementById("profitPriceFee").textContent="Marketplace fee: "+money(profitPrice*fee);
+        document.getElementById("marginPrice").textContent=marginPrice===null?"Not possible":money(marginPrice);
+        document.getElementById("marginPriceFee").textContent=marginPrice===null?"Fee + target margin must be below 100%":"Marketplace fee: "+money(marginPrice*fee);
+        document.getElementById("costSummary").textContent="Fixed costs entered: "+money(fixed)+" · Marketplace fee rate: "+values.feeRate.toFixed(2)+"%";
+      }
+      fields.forEach(function(id){el[id].addEventListener("input",update);});
+      document.getElementById("resetTool").addEventListener("click",function(){
+        fields.forEach(function(id){el[id].value=defaults[id];});
+        update();
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
