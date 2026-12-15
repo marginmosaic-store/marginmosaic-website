@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marginmosaic-store.github.io/marginmosaic-website/sitemap.xml
