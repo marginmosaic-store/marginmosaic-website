@@ -2,5 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://marginmosaic-store.github.io/marginmosaic-website/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://marginmosaic-store.github.io/marginmosaic-website/guides/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://marginmosaic-store.github.io/marginmosaic-website/guides/calculate-profit-per-order/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://marginmosaic-store.github.io/marginmosaic-website/guides/marketplace-seller-costs/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://marginmosaic-store.github.io/marginmosaic-website/guides/seller-profit-tracker/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
