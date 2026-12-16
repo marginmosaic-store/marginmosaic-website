@@ -63,6 +63,10 @@
     .product-grid-secondary{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}
     .secondary-resource-label{margin:24px 0 12px;text-align:center;color:#7a899b;font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
     .product{border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(145deg,#fff,#f8fbff);display:flex;flex-direction:column;min-height:290px}.iconbox{width:46px;height:46px;border-radius:14px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:22px;font-weight:900;margin-bottom:20px}.label{font-size:10px;color:var(--blue);font-weight:900;letter-spacing:.12em;text-transform:uppercase}.product h3{color:var(--navy);font-size:20px;margin:7px 0}.product p{color:var(--muted);font-size:13px;margin:0 0 22px}.product .btn{align-self:flex-start;margin-top:auto}
+    /* Keep the featured Seller Profit Kit card full-width even if its parent becomes a grid. */
+    .products .wrap > .featured-kit{display:grid;width:100%;max-width:none;min-width:0;grid-column:1 / -1;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);box-sizing:border-box}
+    .products .wrap > .featured-kit > div{min-width:0}
+    .products .wrap > .featured-kit .kit-preview{width:100%;min-width:0}
     .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
     .guide-highlight{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 21px;margin:0 0 18px;background:#fff;border:1px solid #dce8f9;border-radius:17px}.guide-highlight h3{margin:6px 0 4px;color:var(--navy);font-size:18px}.guide-highlight p{margin:0;color:var(--muted);font-size:13px}.guide-highlight .btn{white-space:nowrap}
     @media(max-width:560px){.guide-highlight{display:block}.guide-highlight .btn{margin-top:14px;width:100%}}.feature{padding:21px;border:1px solid var(--line);background:#fff;border-radius:17px}.num{font-size:11px;color:var(--blue);font-weight:900;letter-spacing:.1em}.feature h3{font-size:16px;color:var(--navy);margin:8px 0 5px}.feature p{font-size:12px;color:var(--muted);margin:0}
