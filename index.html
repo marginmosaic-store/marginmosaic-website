@@ -125,6 +125,49 @@
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
       .motion-reveal{opacity:1!important;transform:none!important}
     }
+
+    /* Mobile repair: override the desktop two-column feature grid. */
+    @media(max-width:820px){
+      .products .wrap > .featured-kit{grid-template-columns:minmax(0,1fr)!important;gap:18px;width:100%;max-width:100%;padding:24px}
+      .products .wrap > .featured-kit > div:first-child,
+      .products .wrap > .featured-kit > .kit-preview{grid-column:1 / -1;width:100%;min-width:0}
+      .products .wrap > .featured-kit > .kit-preview{margin-top:0}
+    }
+    @media(max-width:560px){
+      .products .wrap > .featured-kit{grid-template-columns:minmax(0,1fr)!important;gap:16px;padding:20px 17px;margin-top:18px}
+      .products .wrap > .featured-kit .kit-copy{max-width:none;font-size:13px;line-height:1.7}
+      .products .wrap > .featured-kit h3{font-size:clamp(29px,8vw,34px);max-width:none}
+      .products .wrap > .featured-kit .kit-actions{display:block;width:100%}
+      .products .wrap > .featured-kit .kit-cta{width:100%;white-space:normal;text-align:center}
+      .products .wrap > .featured-kit .kit-benefits{gap:7px;margin:15px 0 18px}
+      .products .wrap > .featured-kit .kit-benefits span{font-size:10px}
+      .products .wrap > .featured-kit .kit-preview{padding:15px}
+      .products .wrap > .featured-kit .kit-sheet-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+      .products .wrap > .featured-kit .kit-sheet-list span{font-size:10px;padding:9px 8px}
+    }
+
+    /* Persistent but compact Seller Profit Kit call-to-action. */
+    .kit-sticky-cta{
+      position:fixed;right:22px;bottom:22px;z-index:1000;
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      max-width:calc(100vw - 32px);padding:12px 16px;
+      border:1px solid #8fb8ec;border-radius:999px;
+      background:linear-gradient(135deg,#10243e,#24558a);
+      color:#fff;box-shadow:0 12px 30px rgba(8,28,52,.28),0 0 0 4px rgba(54,120,216,.10);
+      font-size:12px;font-weight:850;letter-spacing:.01em;
+      transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+    }
+    .kit-sticky-cta:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(8,28,52,.34),0 0 0 5px rgba(54,120,216,.14);background:linear-gradient(135deg,#17395f,#3678d8);text-decoration:none}
+    .kit-sticky-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#ffffff1c;color:#d7e8ff;font-size:14px}
+    .kit-sticky-arrow{font-size:15px;color:#bcd8ff}
+    @media(max-width:560px){
+      .kit-sticky-cta{right:12px;bottom:12px;gap:7px;padding:10px 13px;font-size:11px;box-shadow:0 9px 24px rgba(8,28,52,.3),0 0 0 3px rgba(54,120,216,.1)}
+      .kit-sticky-icon{width:21px;height:21px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .kit-sticky-cta{transition:none}
+      .kit-sticky-cta:hover{transform:none}
+    }
 </style>
 </head>
 <body>
@@ -391,5 +434,11 @@
   })();
   </script>
 
+
+  <a class="kit-sticky-cta" href="https://kreato.co.in/marginmosaic/bacfd1ad-ebcc-4ccd-b0e2-293ca5b546b5" target="_blank" rel="noopener" aria-label="Get the MARGINMOSAIC Seller Profit Kit">
+    <span class="kit-sticky-icon" aria-hidden="true">✦</span>
+    <span>Seller Profit Kit</span>
+    <span class="kit-sticky-arrow" aria-hidden="true">↗</span>
+  </a>
 </body>
 </html>
