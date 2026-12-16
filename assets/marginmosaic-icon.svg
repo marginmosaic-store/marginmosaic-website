@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="MARGINMOSAIC icon">
+  <rect x="4" y="4" width="172" height="172" rx="34" fill="#10243e"/>
+  <g transform="translate(13 10)">
+    <path d="M4 12 66 23v54L4 88Z" fill="#9dc7ff"/>
+    <path d="M78 20 151 3v67L78 84Z" fill="#3678d8"/>
+    <path d="M4 99 66 85v58L4 160Z" fill="#2c70cc"/>
+    <path d="M78 92 151 76v68L78 160Z" fill="#eaf2ff" stroke="#a9caf2" stroke-width="1.5"/>
+  </g>
+</svg>
