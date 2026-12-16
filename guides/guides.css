@@ -16,3 +16,12 @@ main{padding:34px 0 72px}.crumb{font-size:12px;color:#7c8a9c;margin:0 0 20px}.cr
 .brand-logo{display:block;width:auto;height:42px;max-width:min(230px,54vw);object-fit:contain}
 .footer .brand-logo{height:40px;max-width:min(220px,60vw)}
 @media(max-width:540px){.brand-logo{height:34px;max-width:min(190px,54vw)}.footer .brand-logo{height:34px}}
+
+
+/* Persistent Seller Profit Kit shortcut shown across all site pages */
+.kit-sticky-cta{position:fixed!important;right:22px!important;bottom:22px!important;z-index:99999!important;display:inline-flex!important;align-items:center;justify-content:center;gap:9px;max-width:calc(100vw - 28px);padding:12px 17px;border:1px solid #8fb8ec;border-radius:999px;background:linear-gradient(135deg,#10243e,#24558a);color:#fff!important;box-shadow:0 12px 30px rgba(8,28,52,.28),0 0 0 4px rgba(54,120,216,.10);font-size:12px;font-weight:850;letter-spacing:.01em;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}
+.kit-sticky-cta:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(8,28,52,.34),0 0 0 5px rgba(54,120,216,.14);text-decoration:none!important}
+.kit-sticky-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#ffffff1c;color:#d7e8ff;font-size:14px}
+.kit-sticky-arrow{font-size:15px;color:#bcd8ff}
+@media(max-width:560px){.kit-sticky-cta{right:12px!important;bottom:12px!important;gap:7px;padding:10px 13px;font-size:11px}.kit-sticky-icon{width:21px;height:21px}}
+@media(prefers-reduced-motion:reduce){.kit-sticky-cta{transition:none}.kit-sticky-cta:hover{transform:none}}
