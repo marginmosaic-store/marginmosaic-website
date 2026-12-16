@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 170" role="img" aria-labelledby="title desc">
+  <title id="title">MARGINMOSAIC</title>
+  <desc id="desc">White MARGINMOSAIC wordmark with the blue four-panel Mosaic Window icon.</desc>
+  <g transform="translate(5 4)">
+    <path d="M4 12 66 23v54L4 88Z" fill="#9dc7ff"/>
+    <path d="M78 20 151 3v67L78 84Z" fill="#3678d8"/>
+    <path d="M4 99 66 85v58L4 160Z" fill="#2c70cc"/>
+    <path d="M78 92 151 76v68L78 160Z" fill="#eaf2ff" stroke="#a9caf2" stroke-width="1.5"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="78" letter-spacing="-2.8" fill="#ffffff">
+    <text x="190" y="108">MARGINMOSAIC</text>
+  </g>
+</svg>
