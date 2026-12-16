@@ -7,7 +7,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-SQ2T58XK35');
-  </script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Practical guides for online sellers covering profit per order, marketplace costs, pricing decisions and seller profit tracking."><link rel="canonical" href="https://marginmosaic-store.github.io/marginmosaic-website/guides/"><meta property="og:type" content="article"><meta property="og:title" content="Seller Guides: Profit, Pricing & Marketplace Costs | MARGINMOSAIC"><meta property="og:description" content="Practical guides for online sellers covering profit per order, marketplace costs, pricing decisions and seller profit tracking."><meta property="og:url" content="https://marginmosaic-store.github.io/marginmosaic-website/guides/"><title>Seller Guides: Profit, Pricing & Marketplace Costs | MARGINMOSAIC</title><link rel="stylesheet" href="guides.css"></head><body>
+  </script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Seller guides on Meesho profit, marketplace costs, pricing decisions and seller profit tracking, with practical examples and clear cost checklists."><link rel="canonical" href="https://marginmosaic-store.github.io/marginmosaic-website/guides/"><meta property="og:type" content="article"><meta property="og:title" content="Seller Guides: Profit, Pricing & Marketplace Costs | MARGINMOSAIC"><meta property="og:description" content="Practical guides for online sellers covering profit per order, marketplace costs, pricing decisions and seller profit tracking."><meta property="og:url" content="https://marginmosaic-store.github.io/marginmosaic-website/guides/"><title>Seller Guides: Profit, Pricing & Marketplace Costs | MARGINMOSAIC</title><link rel="stylesheet" href="guides.css"></head><body>
 <div class="top">Practical seller resources from MARGINMOSAIC</div><header class="wrap nav"><a class="brand" href="https://marginmosaic-store.github.io/marginmosaic-website/"><span class="mark">M</span><span>MARGINMOSAIC</span></a><nav class="navlinks"><a href="https://marginmosaic-store.github.io/marginmosaic-website/#tools">Free calculator</a><a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/">Seller guides</a><a href="https://marginmosaic-store.github.io/marginmosaic-website/#products">Digital products</a></nav><a class="navbtn" href="https://kreato.co.in/marginmosaic" target="_blank" rel="noopener">Visit store ↗</a></header><main class="wrap" id="top"><p class="crumb"><a href="https://marginmosaic-store.github.io/marginmosaic-website/">Home</a> / Seller guides</p>
 <section class="hero"><span class="eyebrow">MARGINMOSAIC learning hub</span><h1>Seller guides for clearer business decisions</h1><p class="intro">Understand the numbers behind each order. These practical guides explain how to calculate profit, organise marketplace costs and keep useful seller records—without relying on guessed fee rates.</p><p class="meta">Guides are educational resources, not accounting or tax advice.</p></section>
 <div class="cards">
@@ -17,4 +17,98 @@
 <article class="guidecard"><span class="tag">Tracking workflow</span><h2><a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/seller-profit-tracker/">How to Track Seller Profit and Monthly Performance</a></h2><p>Organise product, sales, returns, inventory and expense records into a repeatable monthly workflow.</p><a class="read" href="https://marginmosaic-store.github.io/marginmosaic-website/guides/seller-profit-tracker/">Read the guide →</a></article>
 </div>
 <div class="cta"><h2>Turn clearer numbers into a better workflow</h2><p>Start with the free profit calculator, then explore the Seller Profit Kit to organise sales, costs, returns and monthly performance.</p><a class="btn" href="https://marginmosaic-store.github.io/marginmosaic-website/#tools">Open free profit calculator →</a> <a class="btn" href="https://marginmosaic-store.github.io/marginmosaic-website/tools/selling-price-calculator/">Free pricing calculator →</a> <a class="btn" href="https://kreato.co.in/marginmosaic/bacfd1ad-ebcc-4ccd-b0e2-293ca5b546b5" target="_blank" rel="noopener">View Seller Profit Kit ↗</a></div></main><footer class="footer"><div class="wrap row"><div><a class="brand" href="https://marginmosaic-store.github.io/marginmosaic-website/"><span class="mark">M</span><span>MARGINMOSAIC</span></a><small>See the whole picture. Keep the real profit.</small></div><div class="footerlinks"><a href="https://marginmosaic-store.github.io/marginmosaic-website/">Home</a><a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/">Seller guides</a><a href="https://kreato.co.in/marginmosaic" target="_blank" rel="noopener">Store ↗</a></div></div></footer>
+  <!-- MARGINMOSAIC conversion and calculator interaction tracking -->
+  <script>
+  (function () {
+    "use strict";
+
+    function sendEvent(name, parameters) {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, parameters || {});
+      }
+    }
+
+    function cleanText(value) {
+      return String(value || "").trim().replace(/\s+/g, " ").slice(0, 100);
+    }
+
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      var link = target && target.closest ? target.closest("a[href]") : null;
+      if (!link) return;
+
+      var destination;
+      try {
+        destination = new URL(link.href, window.location.href);
+      } catch (error) {
+        return;
+      }
+
+      var parameters = {
+        link_url: destination.href,
+        link_text: cleanText(link.innerText || link.getAttribute("aria-label")),
+        source_page: window.location.pathname
+      };
+
+      if (destination.hostname === "kreato.co.in") {
+        if (destination.pathname.indexOf("/bacfd1ad-ebcc-4ccd-b0e2-293ca5b546b5") !== -1) {
+          sendEvent("seller_profit_kit_click", parameters);
+        } else if (destination.pathname.indexOf("/49ab6bac-0f25-44e7-a88b-bfd072fbbba7") !== -1) {
+          sendEvent("instagram_playbook_click", parameters);
+        } else {
+          sendEvent("storefront_click", parameters);
+        }
+        return;
+      }
+
+      if (destination.hostname === window.location.hostname) {
+        if (destination.hash === "#tools" && destination.pathname.indexOf("/marginmosaic-website/") !== -1) {
+          sendEvent("profit_calculator_open", parameters);
+        } else if (destination.pathname.indexOf("/tools/selling-price-calculator/") !== -1) {
+          sendEvent("pricing_calculator_open", parameters);
+        } else if (
+          destination.pathname.indexOf("/guides/") !== -1 &&
+          destination.pathname !== "/marginmosaic-website/guides/" &&
+          destination.pathname !== window.location.pathname
+        ) {
+          sendEvent("seller_guide_click", parameters);
+        }
+      }
+    }, true);
+
+    var calculators = [
+      {
+        ids: ["selling", "product", "shipping", "fee", "packaging", "other"],
+        eventName: "profit_calculator_use",
+        calculatorName: "homepage_profit_calculator"
+      },
+      {
+        ids: ["productCost", "shippingCost", "packagingCost", "otherCost", "feeRate", "targetProfit", "targetMargin"],
+        eventName: "pricing_calculator_use",
+        calculatorName: "selling_price_calculator"
+      }
+    ];
+
+    calculators.forEach(function (calculator) {
+      var fields = calculator.ids
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      if (!fields.length) return;
+
+      var sent = false;
+      fields.forEach(function (field) {
+        field.addEventListener("input", function () {
+          if (sent) return;
+          sent = true;
+          sendEvent(calculator.eventName, {
+            calculator_name: calculator.calculatorName,
+            source_page: window.location.pathname
+          });
+        });
+      });
+    });
+  })();
+  </script>
+  <!-- End MARGINMOSAIC conversion and calculator interaction tracking -->
 </body></html>

@@ -195,5 +195,99 @@
     <div class="footerlinks"><a href="https://marginmosaic-store.github.io/marginmosaic-website/">Home</a><a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/">Seller guides</a><a href="https://kreato.co.in/marginmosaic" target="_blank" rel="noopener">Store ↗</a></div>
   </div>
 </footer>
+  <!-- MARGINMOSAIC conversion and calculator interaction tracking -->
+  <script>
+  (function () {
+    "use strict";
+
+    function sendEvent(name, parameters) {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, parameters || {});
+      }
+    }
+
+    function cleanText(value) {
+      return String(value || "").trim().replace(/\s+/g, " ").slice(0, 100);
+    }
+
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      var link = target && target.closest ? target.closest("a[href]") : null;
+      if (!link) return;
+
+      var destination;
+      try {
+        destination = new URL(link.href, window.location.href);
+      } catch (error) {
+        return;
+      }
+
+      var parameters = {
+        link_url: destination.href,
+        link_text: cleanText(link.innerText || link.getAttribute("aria-label")),
+        source_page: window.location.pathname
+      };
+
+      if (destination.hostname === "kreato.co.in") {
+        if (destination.pathname.indexOf("/bacfd1ad-ebcc-4ccd-b0e2-293ca5b546b5") !== -1) {
+          sendEvent("seller_profit_kit_click", parameters);
+        } else if (destination.pathname.indexOf("/49ab6bac-0f25-44e7-a88b-bfd072fbbba7") !== -1) {
+          sendEvent("instagram_playbook_click", parameters);
+        } else {
+          sendEvent("storefront_click", parameters);
+        }
+        return;
+      }
+
+      if (destination.hostname === window.location.hostname) {
+        if (destination.hash === "#tools" && destination.pathname.indexOf("/marginmosaic-website/") !== -1) {
+          sendEvent("profit_calculator_open", parameters);
+        } else if (destination.pathname.indexOf("/tools/selling-price-calculator/") !== -1) {
+          sendEvent("pricing_calculator_open", parameters);
+        } else if (
+          destination.pathname.indexOf("/guides/") !== -1 &&
+          destination.pathname !== "/marginmosaic-website/guides/" &&
+          destination.pathname !== window.location.pathname
+        ) {
+          sendEvent("seller_guide_click", parameters);
+        }
+      }
+    }, true);
+
+    var calculators = [
+      {
+        ids: ["selling", "product", "shipping", "fee", "packaging", "other"],
+        eventName: "profit_calculator_use",
+        calculatorName: "homepage_profit_calculator"
+      },
+      {
+        ids: ["productCost", "shippingCost", "packagingCost", "otherCost", "feeRate", "targetProfit", "targetMargin"],
+        eventName: "pricing_calculator_use",
+        calculatorName: "selling_price_calculator"
+      }
+    ];
+
+    calculators.forEach(function (calculator) {
+      var fields = calculator.ids
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      if (!fields.length) return;
+
+      var sent = false;
+      fields.forEach(function (field) {
+        field.addEventListener("input", function () {
+          if (sent) return;
+          sent = true;
+          sendEvent(calculator.eventName, {
+            calculator_name: calculator.calculatorName,
+            source_page: window.location.pathname
+          });
+        });
+      });
+    });
+  })();
+  </script>
+  <!-- End MARGINMOSAIC conversion and calculator interaction tracking -->
 </body>
 </html>
