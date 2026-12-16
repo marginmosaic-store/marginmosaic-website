@@ -8,6 +8,6 @@
     <path d="M78 92 151 76v68L78 160Z" fill="#eaf2ff" stroke="#a9caf2" stroke-width="1.5"/>
   </g>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="78" letter-spacing="-2.8" fill="#ffffff">
-    <text x="190" y="108">MARGINMOSAIC</text>
+    <text x="190" y="108">MARGIN</text><text x="535" y="108">MOSAIC</text>
   </g>
 </svg>
