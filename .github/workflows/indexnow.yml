@@ -1,0 +1,61 @@
+name: Notify IndexNow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "guides/**"
+      - "tools/**"
+      - ".github/workflows/indexnow.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit-urls:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the IndexNow key file to be published
+        shell: bash
+        run: |
+          KEY="82c27f3c527242e891627bdb6d63adf3"
+          KEY_URL="https://marginmosaic-store.github.io/marginmosaic-website/${KEY}.txt"
+          VERIFIED="false"
+          for attempt in {1..12}; do
+            BODY="$(curl -fsSL "$KEY_URL" 2>/dev/null || true)"
+            if [ "$BODY" = "$KEY" ]; then
+              VERIFIED="true"
+              echo "IndexNow key file is publicly accessible."
+              break
+            fi
+            echo "Waiting for GitHub Pages to publish the key file (attempt $attempt/12)..."
+            sleep 15
+          done
+          if [ "$VERIFIED" != "true" ]; then
+            echo "The IndexNow key file could not be verified at $KEY_URL"
+            exit 1
+          fi
+
+      - name: Submit MARGINMOSAIC pages to IndexNow
+        shell: bash
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST "https://api.indexnow.org/indexnow" \
+            --header "Content-Type: application/json; charset=utf-8" \
+            --data '{
+              "host": "marginmosaic-store.github.io",
+              "key": "82c27f3c527242e891627bdb6d63adf3",
+              "keyLocation": "https://marginmosaic-store.github.io/marginmosaic-website/82c27f3c527242e891627bdb6d63adf3.txt",
+              "urlList": [
+                "https://marginmosaic-store.github.io/marginmosaic-website/",
+                "https://marginmosaic-store.github.io/marginmosaic-website/guides/",
+                "https://marginmosaic-store.github.io/marginmosaic-website/guides/calculate-profit-per-order/",
+                "https://marginmosaic-store.github.io/marginmosaic-website/guides/marketplace-seller-costs/",
+                "https://marginmosaic-store.github.io/marginmosaic-website/guides/seller-profit-tracker/",
+                "https://marginmosaic-store.github.io/marginmosaic-website/tools/selling-price-calculator/"
+              ]
+            }'
+          echo "IndexNow accepted the URL submission request."
