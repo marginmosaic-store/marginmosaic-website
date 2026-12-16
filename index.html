@@ -173,12 +173,20 @@
     .brand-logo{display:block;width:auto;height:44px;max-width:min(235px,54vw);object-fit:contain}
     .footer .brand-logo{height:40px;max-width:min(220px,60vw)}
     @media(max-width:560px){.brand-logo{height:34px;max-width:min(180px,54vw)}.footer .brand-logo{height:34px}}
+
+/* Site-wide persistent Seller Profit Kit shortcut */
+.kit-sticky-cta{position:fixed!important;right:22px!important;bottom:22px!important;z-index:99999!important;display:inline-flex!important;align-items:center;justify-content:center;gap:9px;max-width:calc(100vw - 28px);padding:12px 17px;border:1px solid #8fb8ec;border-radius:999px;background:linear-gradient(135deg,#10243e,#24558a);color:#fff!important;box-shadow:0 12px 30px rgba(8,28,52,.28),0 0 0 4px rgba(54,120,216,.10);font-size:12px;font-weight:850;letter-spacing:.01em;text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease}
+.kit-sticky-cta:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(8,28,52,.34),0 0 0 5px rgba(54,120,216,.14)}
+.kit-sticky-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#ffffff1c;color:#d7e8ff;font-size:14px}
+.kit-sticky-arrow{font-size:15px;color:#bcd8ff}
+@media(max-width:560px){.kit-sticky-cta{right:12px!important;bottom:12px!important;gap:7px;padding:10px 13px;font-size:11px}.kit-sticky-icon{width:21px;height:21px}}
+@media(prefers-reduced-motion:reduce){.kit-sticky-cta{transition:none}.kit-sticky-cta:hover{transform:none}}
 </style>
 </head>
 <body>
   <div class="top">Practical tools. Clear numbers. Better-informed business decisions.</div>
   <header class="wrap nav">
-    <a class="brand" href="#home" aria-label="MARGINMOSAIC home"><img class="brand-logo" src="https://marginmosaic-store.github.io/marginmosaic-website/assets/marginmosaic-logo.svg?v=2" alt="MARGINMOSAIC"></a>
+    <a class="brand" href="#home" aria-label="MARGINMOSAIC home"><img class="brand-logo" src="https://marginmosaic-store.github.io/marginmosaic-website/assets/marginmosaic-logo.svg?v=3" alt="MARGINMOSAIC"></a>
     <nav class="links" aria-label="Main navigation"><a href="#tools">Free tools</a><a href="tools/selling-price-calculator/">Pricing calculator</a><a href="guides/">Seller guides</a><a href="#products">Products</a><a href="#about">About</a><a href="#faq">FAQs</a></nav>
     <a class="btn" href="https://kreato.co.in/marginmosaic" target="_blank" rel="noopener">Visit store ↗</a>
   </header>
@@ -279,7 +287,7 @@
     </div></section>
     <section class="cta"><div class="wrap cta-box"><div><h2>Ready to get a clearer view?</h2><p>Explore practical tools and digital resources from MARGINMOSAIC.</p></div><a class="btn" href="https://kreato.co.in/marginmosaic" target="_blank" rel="noopener">Visit MARGINMOSAIC store ↗</a></div></section>
   </main>
-  <footer class="footer"><div class="wrap"><div class="footer-inner"><div><a class="brand" href="#home" aria-label="MARGINMOSAIC home"><img class="brand-logo" src="https://marginmosaic-store.github.io/marginmosaic-website/assets/marginmosaic-logo-white.svg?v=2" alt="MARGINMOSAIC"></a><p>See the whole picture. Keep the real profit.</p></div><div class="footer-links"><a href="#tools">Free tools</a><a href="tools/selling-price-calculator/">Pricing calculator</a><a href="guides/">Seller guides</a><a href="#products">Products</a><a href="#about">About</a><a href="https://kreato.co.in/marginmosaic" target="_blank" rel="noopener">Store ↗</a></div></div><div class="copyright">© <span id="year"></span> MARGINMOSAIC. All rights reserved. Calculator results are estimates based on the values entered by the user.</div></div></footer>
+  <footer class="footer"><div class="wrap"><div class="footer-inner"><div><a class="brand" href="#home" aria-label="MARGINMOSAIC home"><img class="brand-logo" src="https://marginmosaic-store.github.io/marginmosaic-website/assets/marginmosaic-logo-white.svg?v=3" alt="MARGINMOSAIC"></a><p>See the whole picture. Keep the real profit.</p></div><div class="footer-links"><a href="#tools">Free tools</a><a href="tools/selling-price-calculator/">Pricing calculator</a><a href="guides/">Seller guides</a><a href="#products">Products</a><a href="#about">About</a><a href="https://kreato.co.in/marginmosaic" target="_blank" rel="noopener">Store ↗</a></div></div><div class="copyright">© <span id="year"></span> MARGINMOSAIC. All rights reserved. Calculator results are estimates based on the values entered by the user.</div></div></footer>
   <script>
     (function(){
       var ids=["selling","product","shipping","fee","packaging","other"];
