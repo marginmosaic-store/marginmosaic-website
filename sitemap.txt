@@ -5,3 +5,4 @@ https://marginmosaic-store.github.io/marginmosaic-website/guides/marketplace-sel
 https://marginmosaic-store.github.io/marginmosaic-website/guides/seller-profit-tracker/
 https://marginmosaic-store.github.io/marginmosaic-website/guides/calculate-profit-on-meesho/
 https://marginmosaic-store.github.io/marginmosaic-website/tools/selling-price-calculator/
+https://marginmosaic-store.github.io/marginmosaic-website/seller-profit-kit/
