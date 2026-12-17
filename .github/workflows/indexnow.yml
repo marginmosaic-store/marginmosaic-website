@@ -8,6 +8,7 @@ on:
       - "index.html"
       - "guides/**"
       - "tools/**"
+      - "seller-profit-kit/**"
       - "sitemap.xml"
       - "sitemap.txt"
       - ".github/workflows/indexnow.yml"
@@ -58,7 +59,8 @@ jobs:
                 "https://marginmosaic-store.github.io/marginmosaic-website/guides/marketplace-seller-costs/",
                 "https://marginmosaic-store.github.io/marginmosaic-website/guides/seller-profit-tracker/",
                 "https://marginmosaic-store.github.io/marginmosaic-website/guides/calculate-profit-on-meesho/",
-                "https://marginmosaic-store.github.io/marginmosaic-website/tools/selling-price-calculator/"
+                "https://marginmosaic-store.github.io/marginmosaic-website/tools/selling-price-calculator/",
+                "https://marginmosaic-store.github.io/marginmosaic-website/seller-profit-kit/"
               ]
             }'
           echo "IndexNow accepted the URL submission request."
