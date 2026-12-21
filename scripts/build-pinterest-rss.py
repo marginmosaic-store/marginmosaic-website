@@ -227,6 +227,26 @@ def main():
             bonus["slug"],
         ))
 
+    # Extra original campaign creatives for Metricool's scheduled Pinterest
+    # posts. These images are published as Pins through Metricool, not added
+    # to the RSS feed, so the same creative is never auto-published twice.
+    campaign_cards = [
+        ("campaign-seller-profit-kit", "A Seller Profit Tracker That Covers More Than Sales",
+         "11 editable tabs for product costs, orders, returns, inventory, expenses, pricing and monthly profit. See what is included in the Seller Profit Kit.",
+         "SELLER PROFIT KIT"),
+        ("campaign-meesho-profit-calculator", "Meesho Profit Calculator: Count Returns & RTO",
+         "Estimate profit after product cost, packaging, fulfilment, customer returns and RTO. Enter your own order history in the free calculator.",
+         "MEESHO PROFIT CALCULATOR"),
+        ("campaign-break-even-price", "Find Your Break-Even Selling Price Before Listing",
+         "Test break-even, target profit and target margin using your product cost and current marketplace fee assumptions. Use the free pricing calculator.",
+         "PRODUCT PRICING TOOL"),
+        ("campaign-amazon-profit", "Amazon Seller Profit per Unit: What to Subtract",
+         "Use your own Amazon fee preview, product cost, fulfilment, ads and returns to estimate the amount left from each sale.",
+         "AMAZON SELLER GUIDE"),
+    ]
+    for slug, title, description, category in campaign_cards:
+        draw_pin(title, description, category, OUTPUT_DIR / f"{slug}.png")
+
     entries.sort(key=lambda item: item[0])
     rss = ET.Element("rss", {"version": "2.0", "xmlns:media": "http://search.yahoo.com/mrss/"})
     channel = ET.SubElement(rss, "channel")
