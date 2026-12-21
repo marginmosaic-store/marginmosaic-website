@@ -48,5 +48,18 @@ jobs:
             echo "No Pinterest feed changes to commit."
           else
             git commit -m "Build Pinterest RSS feed and pin images"
-            git push
+            # Other website updates can land while this workflow generates cards.
+            # Rebase the generated files onto the latest main before pushing.
+            # Retry in case another direct commit lands between fetch and push.
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push; then
+                exit 0
+              fi
+              echo "Push raced with another main-branch update (attempt $attempt). Retrying..."
+              sleep $((attempt * 2))
+            done
+            echo "Could not push the Pinterest feed after 5 attempts."
+            exit 1
           fi
