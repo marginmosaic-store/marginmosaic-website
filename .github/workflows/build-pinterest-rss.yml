@@ -1,0 +1,48 @@
+name: Build Pinterest RSS feed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "guides/**"
+      - "tools/**"
+      - "sitemap.xml"
+      - "scripts/build-pinterest-rss.py"
+      - ".github/workflows/build-pinterest-rss.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image library
+        run: python -m pip install --upgrade Pillow
+
+      - name: Generate Pinterest cards and RSS feed
+        run: python scripts/build-pinterest-rss.py
+
+      - name: Commit generated feed and images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pinterest-rss.xml pinterest-pins/
+          if git diff --cached --quiet; then
+            echo "No Pinterest feed changes to commit."
+          else
+            git commit -m "Build Pinterest RSS feed and pin images"
+            git push
+          fi
