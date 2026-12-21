@@ -17,6 +17,7 @@ This is a static, mobile-friendly website hosted on GitHub Pages.
 - `guides/seller-profit-tracker/index.html` — seller-record and monthly-review workflow, including Seller Profit Kit overview.
 - `guides/guides.css` — shared styles for guide pages and the pricing tool.
 - `tools/selling-price-calculator/index.html` — free calculator for break-even price, target profit and target margin.
+- `tools/meesho-profit-calculator/index.html` — free Meesho-focused calculator for order contribution after returns and RTO.
 - `sitemap.xml` — canonical pages submitted to search engines.
 - `robots.txt` — allows crawling and points crawlers to the sitemap.
 
