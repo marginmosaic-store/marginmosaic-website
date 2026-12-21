@@ -1,5 +1,9 @@
 name: Build Pinterest RSS feed
 
+concurrency:
+  group: pinterest-rss-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   push:
     branches: [main]
