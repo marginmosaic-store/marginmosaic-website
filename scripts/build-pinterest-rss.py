@@ -181,6 +181,52 @@ def main():
             modified = datetime.now(timezone.utc)
         entries.append((modified, loc, title, description, image_path, slug))
 
+    # Fresh creative angles for high-intent existing pages.
+    # Each item uses a unique UTM-tagged destination so Pinterest/GA4 can show
+    # which Pin generated a visit. No new website pages are created.
+    bonus_pins = [
+        {
+            "slug": "pin-meesho-returns-rto",
+            "path": "guides/calculate-profit-on-meesho/",
+            "title": "Meesho Profit After Returns & RTO",
+            "description": "Your profit estimate changes when orders return. Count product cost, fulfilment, return shipping and stock recovery using your own order history.",
+            "category": "MEESHO SELLER PROFIT",
+        },
+        {
+            "slug": "pin-pricing-cost-checklist",
+            "path": "tools/selling-price-calculator/",
+            "title": "5 Costs to Check Before Pricing a Product",
+            "description": "Check product cost, marketplace fees, fulfilment, packaging and ads before choosing your price. Test your break-even and target margin.",
+            "category": "PRODUCT PRICING CHECKLIST",
+        },
+        {
+            "slug": "pin-sales-not-profit-tracker",
+            "path": "guides/seller-profit-tracker/",
+            "title": "Sales Are Not Profit: Track Every Order Cost",
+            "description": "Track product costs, sales, refunds, inventory and monthly expenses to understand what your online store actually earns.",
+            "category": "SELLER PROFIT TRACKING",
+        },
+    ]
+    bonus_modified = datetime.now(timezone.utc)
+    for bonus in bonus_pins:
+        source_url = SITE_BASE + bonus["path"]
+        image_path = OUTPUT_DIR / f"{bonus['slug']}.png"
+        draw_pin(bonus["title"], bonus["description"], bonus["category"], image_path)
+        target_url = (
+            source_url
+            + "?utm_source=pinterest&utm_medium=organic"
+            + "&utm_campaign=marginmosaic_pinterest"
+            + f"&utm_content={bonus['slug']}"
+        )
+        entries.append((
+            bonus_modified,
+            target_url,
+            bonus["title"],
+            bonus["description"],
+            image_path,
+            bonus["slug"],
+        ))
+
     entries.sort(key=lambda item: item[0])
     rss = ET.Element("rss", {"version": "2.0", "xmlns:media": "http://search.yahoo.com/mrss/"})
     channel = ET.SubElement(rss, "channel")
