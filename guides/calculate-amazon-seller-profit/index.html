@@ -165,5 +165,24 @@
   </div>
 </footer>
 <a class="kit-sticky-cta" href="https://kreato.co.in/marginmosaic/bacfd1ad-ebcc-4ccd-b0e2-293ca5b546b5" target="_blank" rel="noopener" aria-label="Explore the MARGINMOSAIC Seller Profit Kit"><span class="kit-sticky-icon" aria-hidden="true">✦</span><span>Seller Profit Kit</span><span class="kit-sticky-arrow" aria-hidden="true">↗</span></a>
+
+  <!-- Track outbound Seller Profit Kit checkout intent across all entry pages. -->
+  <script>
+    document.addEventListener("click", function(event) {
+      var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+      if (!link || typeof window.gtag !== "function") return;
+      try {
+        var url = new URL(link.href, window.location.href);
+        if (url.hostname === "kreato.co.in" && url.pathname.indexOf("/bacfd1ad-ebcc-4ccd-b0e2-293ca5b546b5") !== -1) {
+          window.gtag("event", "seller_profit_kit_click", {
+            link_url: url.href,
+            link_text: (link.innerText || link.getAttribute("aria-label") || "").trim().slice(0, 100),
+            source_page: window.location.pathname
+          });
+        }
+      } catch (error) {}
+    }, true);
+  </script>
+
 </body>
 </html>
