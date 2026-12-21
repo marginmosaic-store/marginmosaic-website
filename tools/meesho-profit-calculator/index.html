@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243e">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Free Meesho profit calculator for Indian sellers. Estimate profit per dispatched order after customer returns, RTO, product cost, packaging, fulfilment and ads using your own figures.">
+  <link rel="canonical" href="https://marginmosaic-store.github.io/marginmosaic-website/tools/meesho-profit-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Meesho Profit Calculator After Returns & RTO | MARGINMOSAIC">
+  <meta property="og:description" content="Estimate your Meesho contribution per dispatched order after returns and RTO. Enter your own seller-panel costs; no assumed fee rates and no login.">
+  <meta property="og:url" content="https://marginmosaic-store.github.io/marginmosaic-website/tools/meesho-profit-calculator/">
+  <title>Free Meesho Profit Calculator After Returns & RTO | MARGINMOSAIC</title>
+  <link rel="icon" type="image/svg+xml" href="https://marginmosaic-store.github.io/marginmosaic-website/assets/marginmosaic-icon.svg?v=20261216">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQ2T58XK35"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-SQ2T58XK35');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"MARGINMOSAIC Meesho Profit Calculator",
+    "url":"https://marginmosaic-store.github.io/marginmosaic-website/tools/meesho-profit-calculator/",
+    "applicationCategory":"BusinessApplication",
+    "operatingSystem":"Any",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+    "description":"A browser-based Meesho seller contribution calculator using seller-entered costs, customer return rate and RTO rate."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"MARGINMOSAIC","item":"https://marginmosaic-store.github.io/marginmosaic-website/"},
+      {"@type":"ListItem","position":2,"name":"Free tools","item":"https://marginmosaic-store.github.io/marginmosaic-website/#tools"},
+      {"@type":"ListItem","position":3,"name":"Meesho Profit Calculator","item":"https://marginmosaic-store.github.io/marginmosaic-website/tools/meesho-profit-calculator/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"Does this calculator use fixed Meesho shipping or commission rates?","acceptedAnswer":{"@type":"Answer","text":"No. Enter the actual costs and deductions shown in your own Supplier Panel or settlement details. The calculator does not assume a universal Meesho rate."}},
+      {"@type":"Question","name":"How are customer returns and RTO included?","acceptedAnswer":{"@type":"Answer","text":"The calculator estimates the delivered share from your return and RTO percentages, subtracts additional return and RTO costs, and lets you estimate how much returned stock is resellable."}},
+      {"@type":"Question","name":"Is the result my exact bank payout or final accounting profit?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate of order contribution from the figures entered. It does not import marketplace data or include every tax, adjustment or monthly overhead."}},
+      {"@type":"Question","name":"Are my numbers uploaded or saved?","acceptedAnswer":{"@type":"Answer","text":"No. Calculations run in your browser. The page does not send the entered calculator values to a server."}}
+    ]
+  }
+  </script>
+  <style>
+    :root{--navy:#10243e;--blue:#3678d8;--pale:#eaf2ff;--ink:#17263a;--muted:#65758a;--paper:#f6f8fb;--line:#e3e9f1;--green:#197a58;--white:#fff;--red:#a7352b;--shadow:0 18px 50px rgba(16,36,62,.09);--radius:20px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1040px,calc(100% - 32px));margin:auto}
+    .top{background:var(--navy);color:#dce8f7;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.03em}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:15px;font-weight:950;letter-spacing:.08em;color:var(--navy)}.navlinks{display:flex;gap:22px;color:#52647a;font-size:12px;font-weight:750}.navlinks a:hover{color:var(--blue)}.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:white;padding:11px 17px;border-radius:999px;font-size:12px;font-weight:850;border:1px solid var(--blue)}.navbtn:hover,.btn:hover{background:#2866bf}
+    .hero{padding:48px 0 25px}.eyebrow,.pill{display:inline-flex;background:var(--pale);color:#2866bf;border-radius:99px;padding:7px 11px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.hero h1{max-width:800px;color:var(--navy);font-size:clamp(34px,5.4vw,56px);line-height:1.04;letter-spacing:-.05em;margin:16px 0 13px}.intro{max-width:760px;color:var(--muted);font-size:16px;margin:0}.trust{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}.trust span{padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:99px;color:#53657a;font-size:11px;font-weight:750}
+    .calc{padding:23px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:12px 0 40px}.calc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}.calc-top h2{color:var(--navy);font-size:23px;line-height:1.2;margin:0 0 5px}.calc-top p{color:var(--muted);font-size:12px;margin:0;max-width:650px}.free{white-space:nowrap;background:#eaf7f1;color:var(--green);padding:7px 10px;border-radius:99px;font-size:10px;font-weight:900}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.fieldgroup{padding:16px;border:1px solid #e8edf4;border-radius:15px;background:#fbfcfe}.fieldgroup h3{color:var(--navy);font-size:13px;margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:#52647a;font-size:10px;font-weight:850;line-height:1.35;margin-bottom:6px}.field input{width:100%;padding:11px 10px;border:1px solid #dce4ee;border-radius:9px;background:white;color:var(--ink);font:inherit;font-size:13px;outline:none}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3678d81a}.hint{font-size:9px;color:#8390a1;line-height:1.45;margin-top:5px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}.btn.secondary{background:#fff;color:var(--navy);border-color:var(--line)}.textbtn{border:0;background:transparent;color:#53657a;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer}
+    .error{display:none;margin:15px 0 0;padding:11px 13px;border:1px solid #f1c6c1;background:#fff4f2;color:var(--red);border-radius:10px;font-size:12px;font-weight:750}.results{margin-top:20px;padding:20px;border-radius:16px;background:linear-gradient(145deg,var(--navy),#1c4168);color:white}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.result-head h3{margin:0;font-size:16px}.result-head span{color:#c7d9ee;font-size:10px}.primary-result{padding:16px;border:1px solid #ffffff25;border-radius:13px;background:#ffffff0c;margin-bottom:12px}.primary-result small{display:block;color:#bfd0e5;font-size:10px;font-weight:750}.primary-result strong{display:block;color:white;font-size:clamp(31px,4.8vw,44px);line-height:1.2;letter-spacing:-.045em;margin:4px 0}.primary-result em{font-style:normal;color:#d4e4f5;font-size:10px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.result-card{padding:12px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff09}.result-card small{display:block;color:#bfd0e5;font-size:9px;line-height:1.35}.result-card strong{display:block;color:white;font-size:17px;margin-top:4px}.result-note{margin:12px 0 0;color:#c3d2e4;font-size:9px;line-height:1.55}.formula-note{margin:13px 0 0;color:#7d8998;font-size:10px;line-height:1.55}
+    section.info{padding:42px 0}.section-head{max-width:720px;margin-bottom:20px}.section-head .kicker{color:var(--blue);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.section-head h2{margin:7px 0 8px;color:var(--navy);font-size:clamp(24px,3.5vw,34px);line-height:1.15;letter-spacing:-.04em}.section-head p{color:var(--muted);font-size:13px;margin:0}.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.info-card{padding:18px;border:1px solid var(--line);border-radius:15px;background:#fff}.info-card h3{margin:0 0 7px;color:var(--navy);font-size:14px}.info-card p,.info-card li{color:var(--muted);font-size:12px}.info-card p{margin:0}.info-card ul{padding-left:18px;margin:8px 0 0}.formula{padding:16px 18px;border-radius:14px;background:#eaf2ff;color:var(--navy);font-size:13px;font-weight:800;line-height:1.7}.formula small{display:block;color:#65758a;font-size:10px;font-weight:600;margin-top:6px}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq article{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff}.faq h3{color:var(--navy);font-size:12px;margin:0 0 6px}.faq p{color:var(--muted);font-size:11px;margin:0}
+    .cta{margin:35px 0 45px;padding:27px;border-radius:19px;background:linear-gradient(120deg,#10243e,#24558a);color:white}.cta h2{color:white;font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 7px}.cta p{color:#d1deed;font-size:12px;max-width:690px;margin:0 0 14px}.cta .btn{background:white;border-color:white;color:var(--navy)}.footer{background:#0c1b2e;color:#d5e0ed;padding:27px 0}.footerinner{display:flex;justify-content:space-between;gap:18px;align-items:center}.footer p{font-size:10px;color:#91a2b6;margin:5px 0 0}.footerlinks{display:flex;flex-wrap:wrap;gap:15px;font-size:10px;color:#c1cfdf}
+    @media(max-width:760px){.navlinks{gap:12px}.navlinks a:not(:first-child){display:none}.formgrid{grid-template-columns:1fr}.content-grid{grid-template-columns:1fr}.hero{padding-top:35px}}
+    @media(max-width:540px){.wrap{width:calc(100% - 24px)}.nav{height:62px}.brand{font-size:12px}.navbtn{padding:9px 12px;font-size:10px}.hero h1{font-size:36px}.intro{font-size:14px}.calc{padding:15px}.calc-top{display:block}.free{display:inline-flex;margin-top:10px}.fields{grid-template-columns:1fr 1fr;gap:10px}.field input{padding:10px 8px}.result-grid{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}.footerinner{display:block}.footerlinks{margin-top:14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="top">MARGINMOSAIC · Practical tools for independent online sellers</div>
+  <header class="wrap nav">
+    <a class="brand" href="https://marginmosaic-store.github.io/marginmosaic-website/" aria-label="MARGINMOSAIC home">MARGINMOSAIC</a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="https://marginmosaic-store.github.io/marginmosaic-website/#tools">Free tools</a>
+      <a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/">Seller guides</a>
+      <a href="https://marginmosaic-store.github.io/marginmosaic-website/#products">Products</a>
+    </nav>
+    <a class="navbtn" href="https://kreato.co.in/marginmosaic/bacfd1ad-ebcc-4ccd-b0e2-293ca5b546b5" target="_blank" rel="noopener">Seller Profit Kit ↗</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Free Meesho seller tool · No login</span>
+      <h1>Meesho Profit Calculator After Returns &amp; RTO</h1>
+      <p class="intro">Estimate what one dispatched order may contribute after product cost, fulfilment, packaging, ads, customer returns and return-to-origin orders. Use your own figures from the Supplier Panel and settlement details — this calculator does not assume a fixed Meesho fee.</p>
+      <div class="trust"><span>✓ Free to use</span><span>✓ Works on mobile</span><span>✓ Your numbers stay in this browser</span><span>✓ No fixed fee assumptions</span></div>
+    </section>
+
+    <section class="calc" aria-labelledby="calculator-heading">
+      <div class="calc-top">
+        <div><h2 id="calculator-heading">Calculate expected profit per dispatched order</h2><p>Enter costs and rates from a consistent period or product. All fields are estimates unless you copy them from your own seller records.</p></div>
+        <span class="free">100% FREE</span>
+      </div>
+
+      <div class="formgrid">
+        <div class="fieldgroup">
+          <h3>1. Sale and direct costs</h3>
+          <div class="fields">
+            <div class="field"><label for="saleValue">Net sale value when delivered (₹)</label><input id="saleValue" type="number" min="0" step="0.01" value="0" inputmode="decimal"><div class="hint">After seller-funded discounts, before the costs entered below. Keep tax treatment consistent.</div></div>
+            <div class="field"><label for="productCost">Product cost per unit (₹)</label><input id="productCost" type="number" min="0" step="0.01" value="0" inputmode="decimal"><div class="hint">Your purchase or manufacturing cost for one unit.</div></div>
+            <div class="field"><label for="forwardCost">Forward fulfilment / service cost per dispatch (₹)</label><input id="forwardCost" type="number" min="0" step="0.01" value="0" inputmode="decimal"><div class="hint">Use the actual amount or a fair average for each dispatched order.</div></div>
+            <div class="field"><label for="packaging">Packaging cost per dispatch (₹)</label><input id="packaging" type="number" min="0" step="0.01" value="0" inputmode="decimal"><div class="hint">Mailer, tape, label and protective material.</div></div>
+            <div class="field"><label for="adsCost">Ads / promotion cost per dispatch (₹)</label><input id="adsCost" type="number" min="0" step="0.01" value="0" inputmode="decimal"><div class="hint">Total seller-funded promotion cost divided by dispatched orders.</div></div>
+            <div class="field"><label for="monthlyOrders">Orders dispatched per month</label><input id="monthlyOrders" type="number" min="0" step="1" value="100" inputmode="numeric"><div class="hint">Used only for the monthly estimate.</div></div>
+          </div>
+        </div>
+
+        <div class="fieldgroup">
+          <h3>2. Returns, RTO and stock recovery</h3>
+          <div class="fields">
+            <div class="field"><label for="returnRate">Customer return rate (%)</label><input id="returnRate" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal"><div class="hint">Share of dispatched orders later returned by customers.</div></div>
+            <div class="field"><label for="rtoRate">RTO rate (%)</label><input id="rtoRate" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal"><div class="hint">Share of dispatched orders that return without delivery.</div></div>
+            <div class="field"><label for="returnExtra">Additional loss per customer return (₹)</label><input id="returnExtra" type="number" min="0" step="0.01" value="0" inputmode="decimal"><div class="hint">Extra return charge or damage loss only; do not repeat costs already entered above.</div></div>
+            <div class="field"><label for="rtoExtra">Additional loss per RTO (₹)</label><input id="rtoExtra" type="number" min="0" step="0.01" value="0" inputmode="decimal"><div class="hint">Extra RTO charge or damage loss only; do not double-count.</div></div>
+            <div class="field"><label for="resellableRate">Returned / RTO stock resellable (%)</label><input id="resellableRate" type="number" min="0" max="100" step="1" value="80" inputmode="decimal"><div class="hint">Estimated share of returned stock that comes back in sellable condition.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="calculateBtn" type="button">Calculate my profit →</button>
+        <button class="btn secondary" id="sampleBtn" type="button">Try an example</button>
+        <button class="textbtn" id="resetBtn" type="button">Reset values</button>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+
+      <div class="results" aria-live="polite">
+        <div class="result-head"><h3>Your estimated result</h3><span>Based only on the values entered</span></div>
+        <div class="primary-result">
+          <small>Expected contribution per dispatched order</small>
+          <strong id="profitPerDispatch">₹—</strong>
+          <em id="profitLabel">Enter your figures and calculate.</em>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><small>Estimated contribution per 100 dispatches</small><strong id="profitPer100">₹—</strong></div>
+          <div class="result-card"><small>Estimated monthly contribution</small><strong id="monthlyProfit">₹—</strong></div>
+          <div class="result-card"><small>Break-even net sale value per delivered order</small><strong id="breakEven">₹—</strong></div>
+          <div class="result-card"><small>Expected delivered share</small><strong id="deliveredShare">—</strong></div>
+          <div class="result-card"><small>Expected contribution margin</small><strong id="margin">—</strong></div>
+          <div class="result-card"><small>Expected sale value per dispatch</small><strong id="revenuePerDispatch">₹—</strong></div>
+        </div>
+        <p class="result-note">This is an estimate of order contribution, not a guaranteed payout or final accounting profit. Actual treatment can differ by seller policy, order status, taxes, recoveries and stock condition. Verify every charge in your own Supplier Panel and payment records.</p>
+      </div>
+      <p class="formula-note">How the estimate works: expected delivered sales minus product cost that is not recovered through resellable returned stock, fulfilment/service cost, packaging, ads and additional return/RTO losses. Returned stock is only treated as recoverable to the percentage you enter.</p>
+    </section>
+
+    <section class="info">
+      <div class="section-head"><span class="kicker">How to use it accurately</span><h2>Use your own Meesho numbers — not someone else's rate card.</h2><p>Marketplace costs can vary by order and seller terms. The safest estimate starts with your actual order and settlement details.</p></div>
+      <div class="content-grid">
+        <article class="info-card"><h3>1. Enter the net sale value</h3><p>Use the sale amount after seller-funded discounts. Do not subtract the same discount again as an expense. Keep tax-inclusive and tax-exclusive figures consistent.</p></article>
+        <article class="info-card"><h3>2. Copy real order costs</h3><p>Use product cost, packaging and fulfilment/service amounts that match the same product or period. If you enter shipping here, do not add the same shipping deduction again as a return loss.</p></article>
+        <article class="info-card"><h3>3. Separate customer returns and RTO</h3><p>Use separate rates and additional losses when your records show different costs. A returned order is not treated as a completed sale in this estimate.</p></article>
+        <article class="info-card"><h3>4. Estimate stock recovery honestly</h3><p>If returned units usually come back damaged or unsellable, use a lower resellable percentage. If they mostly return in sellable condition, use a higher percentage based on your own records.</p></article>
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="section-head"><span class="kicker">The calculation</span><h2>What does “profit per dispatched order” mean?</h2><p>The calculator spreads the effect of delivered, returned and RTO orders across all dispatched orders, rather than looking only at successful deliveries.</p></div>
+      <div class="formula">Expected contribution per dispatch = (Net sale value × Delivered share) − Unrecovered product cost − Fulfilment/service cost − Packaging − Ads − Expected extra return loss − Expected extra RTO loss
+        <small>Delivered share = 100% − customer return rate − RTO rate. Product cost is adjusted for the share of returned stock you estimate can be resold. The result does not include monthly overheads, income tax or other costs you have not entered.</small>
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="section-head"><span class="kicker">Frequently asked questions</span><h2>Meesho profit calculator FAQs</h2></div>
+      <div class="faq">
+        <article><h3>Does this use fixed Meesho shipping or commission rates?</h3><p>No. Enter the actual costs and deductions shown in your own Supplier Panel or settlement details. The calculator does not assume a universal Meesho rate.</p></article>
+        <article><h3>How are customer returns and RTO included?</h3><p>Your return and RTO rates reduce the expected delivered share. You can also enter extra losses for each type and estimate how much returned stock comes back resellable.</p></article>
+        <article><h3>Is the result my exact payout or final accounting profit?</h3><p>No. It is an estimate based on the numbers you enter. It does not import marketplace data or include every tax, adjustment or monthly overhead.</p></article>
+        <article><h3>Are my numbers uploaded or saved?</h3><p>No. The calculation runs in your browser and this page does not send your calculator values to a server.</p></article>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Want to track the numbers behind every order?</h2>
+      <p>The MARGINMOSAIC Seller Profit Kit is an editable 11-tab Excel workbook for organising products, sales, returns, inventory, expenses, pricing assumptions and monthly profit reviews. It is a manual record-keeping tool, not an automatic marketplace integration.</p>
+      <a class="btn" href="https://kreato.co.in/marginmosaic/bacfd1ad-ebcc-4ccd-b0e2-293ca5b546b5" target="_blank" rel="noopener">Explore the Seller Profit Kit ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footerinner">
+      <div><a class="brand" style="color:#fff" href="https://marginmosaic-store.github.io/marginmosaic-website/">MARGINMOSAIC</a><p>See the whole picture. Keep the real profit.</p></div>
+      <div class="footerlinks"><a href="https://marginmosaic-store.github.io/marginmosaic-website/">Home</a><a href="https://marginmosaic-store.github.io/marginmosaic-website/guides/calculate-profit-on-meesho/">Meesho profit guide</a><a href="https://marginmosaic-store.github.io/marginmosaic-website/tools/selling-price-calculator/">Selling price calculator</a><a href="https://kreato.co.in/marginmosaic">Store</a></div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    "use strict";
+    var ids=["saleValue","productCost","forwardCost","packaging","adsCost","returnRate","rtoRate","returnExtra","rtoExtra","resellableRate","monthlyOrders"];
+    var el={};
+    ids.forEach(function(id){el[id]=document.getElementById(id);});
+    var error=document.getElementById("error");
+    var money=function(v){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number.isFinite(v)?v:0);};
+    function values(){var v={};ids.forEach(function(id){v[id]=Math.max(0,Number(el[id].value)||0);});return v;}
+    function setText(id,value){document.getElementById(id).textContent=value;}
+    function resetResults(){["profitPerDispatch","profitPer100","monthlyProfit","breakEven","revenuePerDispatch"].forEach(function(id){setText(id,"₹—");});setText("deliveredShare","—");setText("margin","—");setText("profitLabel","Enter your figures and calculate.");}
+    function calculate(){
+      var v=values();
+      var returns=v.returnRate/100, rto=v.rtoRate/100, resellable=Math.min(100,v.resellableRate)/100;
+      if(returns+rto>1){
+        error.textContent="Customer return rate + RTO rate cannot be more than 100%. Check those two fields.";
+        error.style.display="block";resetResults();return;
+      }
+      error.style.display="none";
+      var delivered=1-returns-rto;
+      var unrecoveredProductRate=delivered+(returns+rto)*(1-resellable);
+      var productCostConsumed=v.productCost*unrecoveredProductRate;
+      var expectedRevenue=v.saleValue*delivered;
+      var extraReturnLoss=returns*v.returnExtra;
+      var extraRtoLoss=rto*v.rtoExtra;
+      var totalCost=productCostConsumed+v.forwardCost+v.packaging+v.adsCost+extraReturnLoss+extraRtoLoss;
+      var contribution=expectedRevenue-totalCost;
+      var breakeven=delivered>0?totalCost/delivered:null;
+      setText("profitPerDispatch",money(contribution));
+      setText("profitLabel",contribution>=0?"Positive estimated contribution before monthly overheads and tax.":"Estimated contribution is negative at these inputs.");
+      setText("profitPer100",money(contribution*100));
+      setText("monthlyProfit",money(contribution*v.monthlyOrders));
+      setText("breakEven",breakeven===null?"No delivered orders":money(breakeven));
+      setText("deliveredShare",(delivered*100).toFixed(1)+"%");
+      setText("margin",expectedRevenue>0?((contribution/expectedRevenue)*100).toFixed(1)+"%":"—");
+      setText("revenuePerDispatch",money(expectedRevenue));
+      if(typeof window.gtag==="function"){
+        window.gtag("event","meesho_profit_calculator_use",{source_page:window.location.pathname});
+      }
+    }
+    function fillSample(){
+      var sample={saleValue:499,productCost:240,forwardCost:55,packaging:10,adsCost:15,returnRate:8,rtoRate:12,returnExtra:25,rtoExtra:20,resellableRate:80,monthlyOrders:300};
+      Object.keys(sample).forEach(function(k){el[k].value=sample[k];});calculate();
+    }
+    function reset(){ids.forEach(function(id){el[id].value=id==="resellableRate"?80:id==="monthlyOrders"?100:0;});error.style.display="none";resetResults();}
+    document.getElementById("calculateBtn").addEventListener("click",calculate);
+    document.getElementById("sampleBtn").addEventListener("click",fillSample);
+    document.getElementById("resetBtn").addEventListener("click",reset);
+    ids.forEach(function(id){el[id].addEventListener("keydown",function(e){if(e.key==="Enter")calculate();});});
+    resetResults();
+  })();
+  </script>
+</body>
+</html>
